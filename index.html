@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>一統六國：焚書遊戲</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <h1>秦代焚書禁令考驗</h1>
+        <div id="score-board">得分：<span id="score">0</span> | 錯誤：<span id="errors">0</span></div>
+        
+        <div id="bonfire-target">
+            <p>將應焚書籍拖曳至此</p>
+            <div id="bonfire-flames">🔥</div>
+            <div id="error-x">❌</div>
+        </div>
+
+        <div id="book-area">
+            <div class="book burnable" data-book-name="六國史書" draggable="true">六國史書</div>
+            <div class="book burnable" data-book-name="儒家經典" draggable="true">儒家經典</div>
+            <div class="book burnable" data-book-name="諸子百家" draggable="true">諸子百家</div>
+            
+            <div class="book exempted" data-book-name="醫藥書" draggable="true">醫藥書</div>
+            <div class="book exempted" data-book-name="種植書" draggable="true">種植書</div>
+            <div class="book exempted" data-book-name="卜算書" draggable="true">卜算書</div>
+            <div class="book exempted" data-book-name="秦國史書" draggable="true">秦國史書</div>
+            <div class="book exempted" data-book-name="法家思想" draggable="true">法家思想</div>
+        </div>
+
+        <div id="message-display"></div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

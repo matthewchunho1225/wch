@@ -1,0 +1,115 @@
+document.addEventListener('DOMContentLoaded', () => {
+    const books = document.querySelectorAll('.book');
+    const bonfireTarget = document.getElementById('bonfire-target');
+    const scoreDisplay = document.getElementById('score');
+    const errorsDisplay = document.getElementById('errors');
+    const errorX = document.getElementById('error-x');
+    
+    let score = 0;
+    let errors = 0;
+    let draggedBook = null;
+
+    // --- 拖曳事件處理 ---
+
+    books.forEach(book => {
+        book.addEventListener('dragstart', (e) => {
+            // 記錄正在拖曳的書
+            draggedBook = book;
+            // 設置拖曳數據 (可選, 用於兼容性)
+            e.dataTransfer.setData('text/plain', book.dataset.bookName);
+            // 視覺效果
+            setTimeout(() => book.style.opacity = '0.5', 0);
+        });
+
+        book.addEventListener('dragend', () => {
+            // 拖曳結束, 重置透明度
+            book.style.opacity = '1';
+            draggedBook = null;
+        });
+    });
+
+    // --- 投放目標區處理 (火堆) ---
+
+    bonfireTarget.addEventListener('dragover', (e) => {
+        // 允許投放
+        e.preventDefault();
+    });
+
+    bonfireTarget.addEventListener('dragenter', (e) => {
+        e.preventDefault();
+        bonfireTarget.classList.add('drag-over');
+    });
+
+    bonfireTarget.addEventListener('dragleave', () => {
+        bonfireTarget.classList.remove('drag-over');
+    });
+
+    bonfireTarget.addEventListener('drop', (e) => {
+        e.preventDefault();
+        bonfireTarget.classList.remove('drag-over');
+
+        if (draggedBook) {
+            const isBurnable = draggedBook.classList.contains('burnable');
+            const bookName = draggedBook.dataset.bookName;
+
+            if (isBurnable) {
+                // ✅ 正確操作：燒毀
+                score++;
+                scoreDisplay.textContent = score;
+
+                // 移除書籍的視覺效果
+                draggedBook.classList.add('burning');
+                setTimeout(() => {
+                    draggedBook.remove();
+                    checkGameOver();
+                }, 300); // 延遲移除以顯示動畫
+
+                showMessage(`成功燒毀《${bookName}》！`);
+            } else {
+                // ❌ 錯誤操作：豁免書籍
+                errors++;
+                errorsDisplay.textContent = errors;
+
+                // 顯示紅色叉叉提示
+                showErrorX();
+                // 書籍彈回原位（通過 dragend 重置 opacity 實現）
+
+                showMessage(`錯誤！《${bookName}》屬於豁免書籍，不能燒毀！`);
+            }
+        }
+    });
+
+    // --- 輔助函數 ---
+
+    function showErrorX() {
+        errorX.style.display = 'block';
+        // 播放錯誤音效 (如果有的話)
+        
+        setTimeout(() => {
+            errorX.style.display = 'none';
+        }, 1000); // 顯示1秒後消失
+    }
+
+    function showMessage(msg) {
+        const display = document.getElementById('message-display');
+        display.textContent = msg;
+        display.style.opacity = 1;
+        setTimeout(() => {
+            display.style.opacity = 0;
+        }, 2000);
+    }
+    
+    function checkGameOver() {
+        const remainingBurnable = document.querySelectorAll('.book.burnable').length;
+        if (remainingBurnable === 0) {
+            const message = document.getElementById('message-display');
+            message.textContent = `恭喜！您成功完成了焚書考驗！總分：${score}，錯誤次數：${errors}。`;
+            message.style.backgroundColor = 'gold';
+            message.style.color = 'black';
+            message.style.opacity = 1;
+
+            // 禁用所有剩餘書籍
+            document.querySelectorAll('.book').forEach(book => book.draggable = false);
+        }
+    }
+});

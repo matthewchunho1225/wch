@@ -1,0 +1,111 @@
+body {
+    font-family: 'Microsoft JhengHei', Arial, sans-serif;
+    background-color: #f4f4e8; /* 仿古色背景 */
+    color: #333;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+}
+
+.game-container {
+    width: 90%;
+    max-width: 800px;
+    text-align: center;
+    padding: 20px;
+    border: 3px solid #b84f2c; /* 秦代邊框色 */
+    border-radius: 10px;
+    background-color: #fffaf0;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+}
+
+h1 {
+    color: #8b0000;
+}
+
+#score-board {
+    margin-bottom: 20px;
+    font-size: 1.2em;
+    font-weight: bold;
+}
+
+/* --- 火堆目標區 --- */
+#bonfire-target {
+    width: 300px;
+    height: 150px;
+    margin: 20px auto;
+    border: 3px dashed #ff4500; /* 燃燒邊框 */
+    background-color: #ffe0b2;
+    border-radius: 50%; /* 圓形火堆 */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    transition: all 0.2s ease-in-out;
+}
+
+#bonfire-flames {
+    font-size: 3em;
+    line-height: 1;
+}
+
+#bonfire-target.drag-over {
+    background-color: #ffdab9;
+    transform: scale(1.05);
+}
+
+/* ❌ 錯誤提示 */
+#error-x {
+    position: absolute;
+    font-size: 8em;
+    color: red;
+    display: none; /* 預設隱藏 */
+    animation: pulse 0.5s ease-in-out;
+}
+
+@keyframes pulse {
+    0% { transform: scale(0.5); opacity: 0; }
+    50% { transform: scale(1.2); opacity: 1; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+/* --- 書籍區域 --- */
+#book-area {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 30px;
+    min-height: 150px;
+}
+
+.book {
+    padding: 10px 15px;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: grab;
+    transition: transform 0.3s, opacity 0.3s;
+    box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+/* 可燒毀書籍 (應焚) - 紅色系 */
+.burnable {
+    background-color: #c70039;
+    color: white;
+    border: 2px solid #a30030;
+}
+
+/* 豁免書籍 - 綠色/藍色系 (實用與官方) */
+.exempted {
+    background-color: #38761d;
+    color: white;
+    border: 2px solid #274e13;
+}
+
+.burning {
+    opacity: 0;
+    transform: translateY(20px) scale(0.1);
+    /* 讓它看起來像被燒毀 */
+}
